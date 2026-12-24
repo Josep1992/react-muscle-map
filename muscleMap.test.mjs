@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
+import { backArtwork, frontArtwork } from './bodyPaths.mjs'
 
 import {
   MUSCLE_GROUPS,
@@ -12,7 +13,6 @@ import { exerciseTargets } from './exerciseTargets.mjs'
 const pilotExercises = JSON.parse(
   await readFile(new URL('./pilot-exercises.json', import.meta.url), 'utf8')
 )
-const artworkSource = await readFile(new URL('./BodyArtwork.jsx', import.meta.url), 'utf8')
 const allExercises = JSON.parse(
   await readFile(new URL('./datasets/exercises.json', import.meta.url), 'utf8')
 )
@@ -32,12 +32,17 @@ await runTest('uses readable semantic IDs', () => {
   assert.equal(toMuscleId('lower back'), 'muscle-lower-back')
 })
 
-await runTest('maps every supplied artwork group to a supported muscle name', () => {
-  const artworkMuscles = [...artworkSource.matchAll(/<MuscleGroup muscle="([^"]+)"/g)].map((match) => match[1])
-  assert.deepEqual(validateMuscleGroups(artworkMuscles), [])
-  for (const muscle of MUSCLE_GROUPS) {
-    assert.ok(artworkMuscles.includes(muscle), muscle)
+await runTest('front and back silhouettes cover all supported muscle groups', () => {
+  const artworkMuscles = new Set()
+  for (const artwork of [frontArtwork, backArtwork]) {
+    assert.match(artwork.body, /^M.+Z$/)
+    for (const [muscle, path] of Object.entries(artwork.muscles)) {
+      assert.match(path, /^M.+Z$/, muscle)
+      artworkMuscles.add(muscle)
+    }
   }
+  assert.deepEqual(validateMuscleGroups([...artworkMuscles]), [])
+  assert.deepEqual(artworkMuscles, new Set(MUSCLE_GROUPS))
 })
 
 await runTest('prioritizes primary state over secondary state', () => {

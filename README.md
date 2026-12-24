@@ -67,10 +67,20 @@ export function ExerciseMuscles({ exercise }) {
 
 ## Theming
 
-Override the CSS variables from any theme boundary:
+Set `--muscle-body-color` to change the front and back silhouettes without changing the muscle highlights. All components accept these CSS variables through the React `style` prop, including in TypeScript.
+
+```jsx
+<ExerciseMuscleMap
+  exerciseId="Barbell_Full_Squat"
+  style={{ '--muscle-body-color': '#d2d8e0' }}
+/>
+```
+
+You can also set the colors on a parent element to theme multiple maps.
 
 ```css
 .dark-theme .muscle-map {
+  --muscle-body-color: #253447;
   --muscle-primary-color: #a78bfa;
   --muscle-secondary-color: #6d5cae;
   --muscle-inactive-color: #4b5563;
@@ -78,16 +88,36 @@ Override the CSS variables from any theme boundary:
 }
 ```
 
-Available variables:
+| Variable | Default | Controls |
+| --- | --- | --- |
+| `--muscle-body-color` | `#e0e4ea` | Both silhouettes behind the muscles |
+| `--muscle-primary-color` | `#2447c6` | Primary targets |
+| `--muscle-secondary-color` | `#7790e5` | Secondary targets |
+| `--muscle-inactive-color` | `#b9bcc3` | Resting muscles and shin detail |
+| `--muscle-outline-color` | No outer stroke, `#aeb6c1` at the jaw and nape | Silhouette outline and neck line |
 
-- `--muscle-primary-color`
-- `--muscle-secondary-color`
-- `--muscle-inactive-color`
-- `--muscle-outline-color`
+To target the silhouettes directly, use `.muscle-map__body`. Add `[data-side="front"]` or `[data-side="back"]` to style just one view. To make the entire resting figure a single color, set the body and inactive colors to the same value and the outline to `none`.
 
 Every rendered muscle region has a readable instance-scoped ID, a stable `data-muscle` value, and a `data-state` of `primary`, `secondary`, or `inactive`. The SVG remains inline so application themes can style it without regenerating assets.
 
-The artwork shows front and back views. It includes selectable obliques and hands regions. Neck, abductors, and adductors use approximate regions drawn from the surrounding anatomy because the supplied SVGs have no separate paths for them.
+The combined front and back SVG has a 4:5 aspect ratio. All 19 muscle groups have dedicated paths. The hands blend into the silhouette until highlighted.
+
+### Individual muscle colors
+
+Use `--muscle-<name>-color` to set a color for any of the 19 groups. Replace spaces with hyphens, as in `--muscle-lower-back-color`. The override applies to both views and takes priority over primary, secondary and inactive colors. It leaves the exercise targets unchanged. Remove the variable to restore the normal state color.
+
+```css
+.upper-body {
+  --muscle-chest-color: #ff534b;
+  --muscle-shoulders-color: #ff928c;
+}
+```
+
+```jsx
+<MuscleMap className="upper-body" primaryMuscles={['chest', 'shoulders']} />
+```
+
+The same variables work in the React `style` prop on every map component.
 
 ## Public API
 
@@ -134,10 +164,10 @@ Please retain this attribution when redistributing the packaged datasets.
 
 ## Development
 
-Run the framework-independent validation with:
+Run the validation suite with
 
 ```sh
-node generated/muscle-map/muscleMap.test.mjs
+npm test
 ```
 
 Regenerate the complete component and dataset set with:
@@ -154,4 +184,4 @@ npm install
 npm run prepack
 ```
 
-Preview every muscle region locally with `npm run sandbox`, then open `http://127.0.0.1:5173/sandbox.html`.
+Run `npm run sandbox` and open `http://127.0.0.1:5173/sandbox.html` to preview every muscle group and try different body colors.

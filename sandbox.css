@@ -24,15 +24,32 @@ header h1 {
 
 header p { margin: 0; color: #626775; }
 
-.artwork-note {
-  margin: 0 0 24px;
-  padding: 14px 18px;
-  border: 1px solid #d9dce6;
-  border-radius: 14px;
-  background: #f8f8f9;
-  color: #4b5563;
-  line-height: 1.5;
+.theme-controls, .theme-controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
+
+.theme-controls { margin-bottom: 24px; flex-wrap: wrap; gap: 16px 24px; }
+input[type='color'] { cursor: pointer; }
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.card-heading input { width: 28px; height: 28px; flex-shrink: 0; }
+.theme-controls button {
+  padding: 6px 12px;
+  border: 1px solid #cbd0da;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.theme-controls button:enabled { cursor: pointer; }
 
 .eyebrow {
   color: #2447c6;
@@ -57,18 +74,9 @@ header p { margin: 0; color: #626775; }
 }
 
 .map-card h2 {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 1rem;
   text-transform: capitalize;
-}
-
-.inferred-label {
-  display: inline-block;
-  margin-left: 6px;
-  color: #626775;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: none;
 }
 
 .map-card .muscle-map { max-height: 420px; }

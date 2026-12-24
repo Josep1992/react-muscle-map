@@ -1,5 +1,6 @@
 import { useId } from 'react'
-import { BackArtwork, FrontArtwork } from './BodyArtwork.jsx'
+import BodyArtwork from './BodyArtwork.jsx'
+import { backArtwork, frontArtwork } from './bodyPaths.mjs'
 import './muscle-map.css'
 
 export default function MuscleMap({
@@ -19,16 +20,16 @@ export default function MuscleMap({
     <svg
       {...svgProps}
       className={`muscle-map ${className}`.trim()}
-      viewBox="0 0 1320.92 1206.46"
+      viewBox="-200 0 800 1000"
       fill="none"
       role="img"
       aria-labelledby={titleId}
       xmlns="http://www.w3.org/2000/svg"
     >
       <title id={titleId}>{title}</title>
-      <FrontArtwork {...artworkProps} />
-      <g transform="translate(660.46 0)">
-        <BackArtwork {...artworkProps} />
+      <BodyArtwork {...artworkProps} side="front" artwork={frontArtwork} />
+      <g transform="translate(400 0)">
+        <BodyArtwork {...artworkProps} side="back" artwork={backArtwork} />
       </g>
     </svg>
   )

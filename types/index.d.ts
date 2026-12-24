@@ -27,6 +27,20 @@ export type MuscleGroup =
 
 export type MuscleState = 'inactive' | 'primary' | 'secondary'
 
+type MuscleSlug<Name extends string> = Name extends `${infer First} ${infer Rest}`
+  ? `${First}-${MuscleSlug<Rest>}`
+  : Name
+
+type MuscleColors = Partial<Record<`--muscle-${MuscleSlug<MuscleGroup>}-color`, string>>
+
+export interface MuscleMapStyle extends CSSProperties, MuscleColors {
+  '--muscle-body-color'?: string
+  '--muscle-outline-color'?: string
+  '--muscle-inactive-color'?: string
+  '--muscle-primary-color'?: string
+  '--muscle-secondary-color'?: string
+}
+
 export interface ExerciseTargets {
   readonly name: string
   readonly primaryMuscles: readonly MuscleGroup[]
@@ -40,7 +54,7 @@ export interface MuscleMapProps
   readonly className?: string
   readonly title?: string
   readonly idPrefix?: string
-  readonly style?: CSSProperties
+  readonly style?: MuscleMapStyle
 }
 
 export interface ExerciseMuscleMapProps

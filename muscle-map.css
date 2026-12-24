@@ -5,6 +5,20 @@
   background: transparent;
 }
 
+.muscle-map__body {
+  fill: var(--muscle-body-color, #e0e4ea);
+  stroke: var(--muscle-outline-color, none);
+  stroke-width: 1.6;
+}
+
+.muscle-map__jaw {
+  stroke: var(--muscle-outline-color, #aeb6c1);
+}
+
+.muscle-map__detail {
+  fill: var(--muscle-inactive-color, #b9bcc3);
+}
+
 .muscle-map__group {
   color: var(--muscle-inactive-color, #b9bcc3);
   transition: color 180ms ease;
@@ -18,8 +32,8 @@
   color: var(--muscle-secondary-color, #7790e5);
 }
 
-.muscle-map__inferred[data-state='inactive'] {
-  opacity: 0;
+.muscle-map__group[data-muscle='hands'][data-state='inactive'] {
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
